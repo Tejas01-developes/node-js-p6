@@ -3,14 +3,18 @@ import http from 'http';
 import './mongo.js'
 import router from './routes.js';
 import cors from 'cors'
-import './cors.js';
-import cookieparser from 'cookie-parser';
+import cookieParser from 'cookie-parser';
 const app=express();
-
-app.use(cookieparser());
+app.use(cors({
+    origin:"http://localhost:5173",
+    methods:['GET','POST','PUT','DELETE','OPTIONS'],
+    credentials:true,
+    allowedHeaders:["Content-Type","Authorization"]
+}))
+app.use(cookieParser());
 app.use(express.urlencoded({extended:true}))
 app.use(json());
-app.use(cors())
+
 const server=http.createServer(app);
 app.use("/apis",router)
 

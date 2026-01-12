@@ -1,6 +1,8 @@
 import jwt from 'jsonwebtoken';
-
-export const cookiefilter=(req,resp,next)=>{
+import dotenv from 'dotenv';
+import { accesstoken } from './tokens.js';
+dotenv.config();
+export const cookiefilter=(req,resp)=>{
 
 const cookietoken=req.cookies.refresh;
 
@@ -12,8 +14,10 @@ jwt.verify(cookietoken,process.env.REFRESH_TOKEN,(err,decode)=>{
         return resp.json({message:"token is invalid"})
     }
     const user=decode;
-    next();
+   
+   
 })
-
+const access=accesstoken(user.email)
+return resp.json({access:access})
 
 }
