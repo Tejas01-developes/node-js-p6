@@ -13,11 +13,13 @@ jwt.verify(cookietoken,process.env.REFRESH_TOKEN,(err,decode)=>{
     if(err){
         return resp.json({message:"token is invalid"})
     }
-    const user=decode;
-   
+    const user=decode.email;
+    const access=accesstoken(user)
+    console.log("emaillll",user)
+    console.log("accesssss",access)
+    return resp.status(200).json({success:true,access:access})
    
 })
-const access=accesstoken(user.email)
-return resp.json({access:access})
+
 
 }

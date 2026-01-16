@@ -6,7 +6,7 @@ import { cookiefilter } from './cookiefilter.js';
 const router=express.Router();
 router.post("/register",register);
 router.post("/login",login)
-router("/refresh",cookiefilter);
+router.post("/refresh",cookiefilter);
 
 
 export default router;
