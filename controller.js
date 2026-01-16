@@ -1,7 +1,7 @@
 import database from './schema.js';
 import bcrypt from'bcrypt';
 import { accesstoken, refreshtoken } from './tokens.js';
-
+import redis from './radis.js';
 
 
 export const register=async(req,resp)=>{
@@ -30,9 +30,17 @@ const compare=await bcrypt.compare(password,find.password)
 if(!compare){
     return resp.status(400).json({success:false,message:"password is wrong"})
 }
-const access=accesstoken({email})
+await redis.setEx(
+    `session:${email}`,
+    60 * 60,
+    JSON.stringify({
+        email:email,
+        loggedIn:true
+    })
+)
+// const access=accesstoken({email})
 const refresh=refreshtoken({email})
-console.log("access",access);
+// console.log("access",access);
 console.log("refresh",refresh)
 
 resp.cookie("refresh",refresh,{
@@ -42,6 +50,7 @@ resp.cookie("refresh",refresh,{
     sameSite:"Lax"
 })
 
-return resp.status(200).json({success:true,message:"login done",access:access})
+// return resp.status(200).json({success:true,message:"login done",access:access})
+return resp.status(200).json({success:true,message:"login done"})
 
 }

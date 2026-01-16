@@ -1,6 +1,7 @@
 import express, { json } from 'express';
 import http from 'http';
 import './mongo.js'
+import './radis.js';
 import router from './routes.js';
 import cors from 'cors'
 import cookieParser from 'cookie-parser';
